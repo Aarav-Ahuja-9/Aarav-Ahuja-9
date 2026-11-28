@@ -1,11 +1,15 @@
-<!-- HERO BANNER -->
+<!-- ADAPTIVE DARK/LIGHT HERO -->
 <div align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Aarav Ahuja — Frontend Developer" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img src="./assets/hero-dark.svg" width="100%" alt="Aarav Ahuja — Frontend Developer" />
+  </picture>
 </div>
 
 <br />
 
-<!-- ABOUT & STACK -->
+<!-- BENTO GRID: ABOUT & STACK -->
 <table>
   <tr>
     <td width="55%" valign="top">
@@ -17,6 +21,12 @@
         <li><strong>Core Stack:</strong> HTML5, CSS3, JavaScript, React, Node.js</li>
         <li><strong>Design & UI:</strong> Figma, CSS Transitions & Clean Layouts</li>
       </ul>
+      <p>
+        <strong>Currently Building:</strong><br />
+        <!-- LATEST_ACTIVITY:START -->
+        <a href="https://github.com/Aarav-Ahuja-9/Portfolio"><strong>Portfolio</strong></a> — Personal digital space showcasing frontend builds and UI experiments.
+        <!-- LATEST_ACTIVITY:END -->
+      </p>
     </td>
     <td width="45%" valign="top">
       <h3>Stack & Links</h3>
@@ -37,12 +47,15 @@
 
 <br />
 
-<!-- FEATURED PROJECTS -->
+<!-- FEATURED PROJECTS WITH CUSTOM WIREFRAME PREVIEWS -->
 <h3>Featured Projects</h3>
 
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://aarav-ahuja-9.github.io/Portfolio/">
+        <img src="./assets/preview-portfolio.svg" width="100%" alt="Personal Portfolio Preview" />
+      </a>
       <h4>Personal Portfolio</h4>
       <p>
         My digital space to showcase everything I love building, featuring responsive layouts and clean UI.
@@ -58,6 +71,7 @@
       </a>
     </td>
     <td width="50%" valign="top">
+      <img src="./assets/preview-playground.svg" width="100%" alt="CSS Animation Playground Preview" />
       <h4>CSS Animation Playground</h4>
       <p>
         A lightweight sandbox for experimenting with subtle CSS transitions, hover states, and micro-interactions.
@@ -84,3 +98,12 @@
     Want to collaborate or chat? <a href="https://github.com/Aarav-Ahuja-9/Aarav-Ahuja-9/issues/new">Open an issue</a> or connect on <a href="https://github.com/Aarav-Ahuja-9">GitHub</a>.
   </p>
 </details>
+
+<br />
+
+<!-- FOOTER STATUS BAR -->
+<div align="center">
+  <a href="https://github.com/Aarav-Ahuja-9">
+    <img src="./assets/footer.svg" width="100%" alt="Open to collaborations" />
+  </a>
+</div>

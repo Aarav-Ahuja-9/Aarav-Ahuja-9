@@ -1,0 +1,44 @@
+name: Update Latest Activity
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest public repo and update README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LATEST_REPO=$(gh api users/Aarav-Ahuja-9/repos --jq '[.[] | select(.fork == false and .name != "Aarav-Ahuja-9")] | sort_by(.pushed_at) | reverse | .[0] | "\(.name)|\(.html_url)|\(.description // "Active development")"')
+          REPO_NAME=$(echo "$LATEST_REPO" | cut -d'|' -f1)
+          REPO_URL=$(echo "$LATEST_REPO" | cut -d'|' -f2)
+          REPO_DESC=$(echo "$LATEST_REPO" | cut -d'|' -f3)
+
+          if [ -n "$REPO_NAME" ]; then
+            node -e '
+              const fs = require("fs");
+              let readme = fs.readFileSync("README.md", "utf8");
+              const updated = `<a href="${process.env.REPO_URL}"><strong>${process.env.REPO_NAME}</strong></a> — ${process.env.REPO_DESC}`;
+              readme = readme.replace(
+                /<!-- LATEST_ACTIVITY:START -->[\s\S]*?<!-- LATEST_ACTIVITY:END -->/,
+                `<!-- LATEST_ACTIVITY:START -->\n      ${updated}\n      <!-- LATEST_ACTIVITY:END -->`
+              );
+              fs.writeFileSync("README.md", readme);
+            ' REPO_NAME="$REPO_NAME" REPO_URL="$REPO_URL" REPO_DESC="$REPO_DESC"
+          fi
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || (git add README.md && git commit -m "chore: update latest repository activity" && git push)

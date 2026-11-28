@@ -1,0 +1,49 @@
+<svg fill="none" viewBox="0 0 900 220" width="900" height="220" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes subtleBreath {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.04); }
+    }
+    .ambient-glow {
+      animation: subtleBreath 8s ease-in-out infinite;
+      transform-origin: 760px 60px;
+    }
+    .title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      fill: #09090b;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      fill: #52525b;
+    }
+    .meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      fill: #71717a;
+    }
+  </style>
+
+  <defs>
+    <radialGradient id="softLightMode" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="subtleGridLight" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#000000" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="898" height="218" rx="14" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.5" />
+  <rect x="1" y="1" width="898" height="218" rx="14" fill="url(#subtleGridLight)" />
+  <circle class="ambient-glow" cx="760" cy="60" r="240" fill="url(#softLightMode)" />
+
+  <text x="44" y="54" class="meta">DESIGN. DEVELOP. DELIVER.</text>
+  <text x="44" y="106" class="title">Hi, I'm Aarav Ahuja.</text>
+  <text x="44" y="140" class="subtitle">Frontend Developer &amp; Student building clean, responsive interfaces on the web.</text>
+  <text x="44" y="182" class="meta">Kharar, Punjab  •  HTML / CSS / JavaScript / React / Node.js</text>
+</svg>

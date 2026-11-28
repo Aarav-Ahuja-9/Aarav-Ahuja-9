@@ -1,0 +1,22 @@
+<svg fill="none" viewBox="0 0 900 56" width="900" height="56" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes pulseStatus {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .dot {
+      fill: #22c55e;
+      animation: pulseStatus 3s ease-in-out infinite;
+    }
+    .text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      fill: #a1a1aa;
+    }
+  </style>
+
+  <rect x="1" y="1" width="898" height="54" rx="12" fill="#09090b" stroke="#27272a" stroke-width="1.5" />
+  <circle class="dot" cx="28" cy="28" r="4" />
+  <text x="42" y="32" class="text">Open to frontend collaborations &amp; creative web projects</text>
+  <text x="695" y="32" class="text">github.com/Aarav-Ahuja-9</text>
+</svg>
