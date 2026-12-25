@@ -24,7 +24,7 @@
       <p>
         <strong>Currently Building:</strong><br />
         <!-- LATEST_ACTIVITY:START -->
-        <a href="https://github.com/Aarav-Ahuja-9/Portfolio"><strong>Portfolio</strong></a> — Personal digital space showcasing frontend builds and UI experiments.
+        <a href="https://aaravahuja-portifolio.vercel.app"><strong>Portfolio</strong></a> — Personal digital space showcasing frontend builds and UI experiments.
         <!-- LATEST_ACTIVITY:END -->
       </p>
     </td>
